@@ -109,6 +109,20 @@ def double_eights(n):
     False
     """
     "*** YOUR CODE HERE ***"
+    i = 0
+    j = 0
+    while pick_digit(n, i) != 0:
+        if pick_digit(n, i) == 8:
+            j = j + 1
+        else:
+            j = 0
+        if j == 2:
+            return True
+
+        i = i + 1
+
+    return False
+
 
 
 def sum_digits(y):
