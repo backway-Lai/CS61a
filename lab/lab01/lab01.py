@@ -46,6 +46,16 @@ def falling(n, k):
     """
     "*** YOUR CODE HERE ***"
 
+    res = 1
+    if k == 0:
+        return 1
+    else:
+        while k >= 1:
+            res = res * n
+            k = k - 1
+            n = n - 1
+        return res 
+
 
 def divisible_by_k(n, k):
     """Print all positive integers up to n that are divisible by k from smallest
