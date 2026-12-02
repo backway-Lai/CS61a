@@ -144,13 +144,16 @@ def sum_digits(y):
     >>> a
     6
     """
-    "*** YOUR CODE HERE ***"
 
-    i = 0
-    res = 0
-    while pick_digit(y, i) != 0:
-        res = res + pick_digit(y, i)
+    i = 1
+    j = 0
+    num= y 
+    sum = 0
+    while num // 10 != 0:
         i = i + 1
+        num = num // 10
+    while j < i:
+        sum = sum + pick_digit(y, j)
+        j = j + 1
 
-    return res
-
+    return sum
