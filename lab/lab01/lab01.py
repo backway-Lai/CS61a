@@ -81,6 +81,15 @@ def divisible_by_k(n, k):
     """
     "*** YOUR CODE HERE ***"
 
+    if n < k:
+        return 0
+    else:
+        i = 1
+        while i * k <= n:
+            print(i * k)
+            i = i + 1
+    return i - 1
+
 
 def double_eights(n):
     """Return true if n has two eights in a row.
