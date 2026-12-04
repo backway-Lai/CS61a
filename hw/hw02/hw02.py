@@ -25,6 +25,14 @@ def product(n, term):
     """
     "*** YOUR CODE HERE ***"
 
+    i = 1
+    res = 1
+    while i <= n:
+        res = res * term(n)
+
+    return res
+        
+
 
 def accumulate(fuse, start, n, term):
     """Return the result of fusing together the first n terms in a sequence
