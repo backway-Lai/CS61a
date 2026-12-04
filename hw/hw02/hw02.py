@@ -111,7 +111,15 @@ def make_repeater(f, n):
     390625
     """
     "*** YOUR CODE HERE ***"
+    def repeater(x):
+        res = f(x)
+        i = 2
+        while i <= n:
+            res = f(res)
+            i += 1
 
+        return res
+    return repeater
 
 def composite_identity(f, g):
     """Return a function with one parameter x that returns True if f(g(x)) is
