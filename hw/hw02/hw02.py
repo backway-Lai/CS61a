@@ -138,6 +138,13 @@ def composite_identity(f, g):
     True
     """
     "*** YOUR CODE HERE ***"
+    def identity(x):
+        if f(g(x)) == g(f(x)):
+            return True
+        else:
+            return False
+
+    return identity
 
 
 def zero(f):
