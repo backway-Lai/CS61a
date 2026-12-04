@@ -28,7 +28,8 @@ def product(n, term):
     i = 1
     res = 1
     while i <= n:
-        res = res * term(n)
+        res = res * term(i)
+        i += 1
 
     return res
         
@@ -54,7 +55,17 @@ def accumulate(fuse, start, n, term):
     19
     """
     "*** YOUR CODE HERE ***"
-
+    assert n >= 0, 'n must be a non-negative integer'
+    if n == 0:
+        return start 
+    else:
+        i = 1
+        res = fuse(start, term(1))
+        i += 1
+        while i <= n:
+            res = fuse(res, term(i))
+            i += 1
+    return res
 
 def summation_using_accumulate(n, term):
     """Returns the sum: term(1) + ... + term(n), using accumulate.
