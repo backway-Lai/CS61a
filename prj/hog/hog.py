@@ -45,6 +45,14 @@ def boar_brawl(player_score, opponent_score):
 
     """
     "*** YOUR CODE HERE ***"
+    tens_digit = opponent_score // 10 % 10
+    ones_digit = player_score % 10
+
+    res = 3 * abs(tens_digit - ones_digit)
+    if res != 0:
+        return res
+    else:
+        return 1
 
 
 def take_turn(num_rolls, player_score, opponent_score, dice=six_sided):
