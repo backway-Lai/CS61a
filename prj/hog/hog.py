@@ -21,6 +21,20 @@ def roll_dice(num_rolls, dice=six_sided):
     assert type(num_rolls) == int, "num_rolls must be an integer."
     assert num_rolls > 0, "Must roll at least once."
     "*** YOUR CODE HERE ***"
+    i = 1
+    sum = 0
+    if_sow_sad = 0
+    while i <= num_rolls:
+        current = dice()
+        sum = sum + current
+        if current == 1:
+            if_sow_sad += 1
+        i += 1
+
+    if if_sow_sad:
+        return 1
+    else:
+        return sum
 
 
 def boar_brawl(player_score, opponent_score):
