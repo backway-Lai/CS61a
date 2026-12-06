@@ -256,7 +256,17 @@ def make_averaged(func_to_average, iterations=1000):
     """
 
     "*** YOUR CODE HERE ***"
+    def averaged_make(*avgs):
+        i = 1
+        result = 0
+        while i <= iterations:
+            result += func_to_average(*avgs)
+            i += 1
 
+        return result / iterations
+
+    return averaged_make
+        
 
 def max_scoring_num_rolls(dice=six_sided, iterations=1000):
     """Return the number of dice (1 to 10) that gives the maximum average score for a turn.
