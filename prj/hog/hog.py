@@ -355,9 +355,16 @@ def final_strategy(score, opponent_score):
     """Write a brief description of your final strategy.
 
     *** YOUR DESCRIPTION HERE ***
+    Once find the number of rolls that is likely to win the game, conduct it at once.
     """
     "*** YOUR CODE HERE ***"
-    return 6  # Remove this line once implemented.
+    i = 0
+    while i <= 10:
+        new_score = sus_update(i, score, opponent_score)
+        if new_score >= 100 - score:
+            return i
+
+        i += 1
 
 
 ##########################
