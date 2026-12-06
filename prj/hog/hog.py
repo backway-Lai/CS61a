@@ -256,11 +256,11 @@ def make_averaged(func_to_average, iterations=1000):
     """
 
     "*** YOUR CODE HERE ***"
-    def averaged_make(*avgs):
+    def averaged_make(*args):
         i = 1
         result = 0
         while i <= iterations:
-            result += func_to_average(*avgs)
+            result += func_to_average(*args)
             i += 1
 
         return result / iterations
@@ -277,7 +277,20 @@ def max_scoring_num_rolls(dice=six_sided, iterations=1000):
     1
     """
     "*** YOUR CODE HERE ***"
+    def averaged_result(*args):
+        return make_averaged(roll_dice, iterations)(*args)
 
+    result, i, maximum = 1, 1, 0
+
+    while i <= 10:
+        temp = averaged_result(i, dice)
+        if maximum < temp:
+            maximum = temp
+            result = i
+
+        i += 1
+
+    return result
 
 def winner(strategy0, strategy1):
     """Return 0 if strategy0 wins against strategy1, and 1 otherwise."""
