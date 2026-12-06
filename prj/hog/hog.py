@@ -229,6 +229,18 @@ def is_always_roll(strategy, goal=GOAL):
     False
     """
     "*** YOUR CODE HERE ***"
+    constant = strategy(0, 0)
+    i = 0
+    while i < goal:
+        j = 0
+        while j < goal:
+            if strategy(i, j) != constant:
+                return False
+            j += 1
+
+        i += 1
+
+    return True
 
 
 def make_averaged(func_to_average, iterations=1000):
