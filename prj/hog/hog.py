@@ -195,6 +195,10 @@ def always_roll(n):
     assert n >= 0 and n <= 10
 
     "*** YOUR CODE HERE ***"
+    def roll_always(score, oppoenent_score):
+        return n
+
+    return roll_always
 
 
 def catch_up(score, opponent_score):
