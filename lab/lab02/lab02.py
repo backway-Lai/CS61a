@@ -71,7 +71,18 @@ def count_cond(condition):
     8
     """
     "*** YOUR CODE HERE ***"
+    def count(n):
+        i = 1
+        count = 0
+        while i <= n:
+            if condition(n, i):
+                count += 1
 
+            i += 1
+
+        return count
+
+    return count
 
 passphrase = 'REPLACE_THIS_WITH_PASSPHRASE'
 
