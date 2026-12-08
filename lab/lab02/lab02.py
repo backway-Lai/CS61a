@@ -125,6 +125,8 @@ def cycle(f1, f2, f3):
     "*** YOUR CODE HERE ***"
 
     def function1(n):
+        assert n >= 0 and type(n) == int, 'n must be a non-negative integer'
+
         def function2(x):
             if n == 0:
                 return x
@@ -132,12 +134,12 @@ def cycle(f1, f2, f3):
             else:
                 i = n % 3
                 k = n // 3
-                res = f1(x)
+                res = x
 
                 if k >= 1:
                     j = 1
                     while j <= k:
-                        res = f1(x)
+                        res = f1(res)
                         res = f2(res)
                         res = f3(res)
                         j += 1
