@@ -123,3 +123,34 @@ def cycle(f1, f2, f3):
     19
     """
     "*** YOUR CODE HERE ***"
+
+    def function1(n):
+        def function2(x):
+            if n == 0:
+                return x
+
+            else:
+                i = n % 3
+                k = n // 3
+                res = f1(x)
+
+                if k >= 1:
+                    j = 1
+                    while j <= k:
+                        res = f1(x)
+                        res = f2(res)
+                        res = f3(res)
+                        j += 1
+
+                if i == 0:
+                    return res
+
+                elif i == 1:
+                    return f1(res)
+
+                elif i == 2:
+                    return f2(f1(res))
+
+        return function2
+    return function1
+
