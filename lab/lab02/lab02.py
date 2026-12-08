@@ -18,6 +18,15 @@ def piecewise(f, g, b):
     """
     "*** YOUR CODE HERE ***"
 
+    def wise_piece(x):
+        if x < b:
+            return f(x)
+        else:
+            return g(x)
+
+    return wise_piece
+        
+
 
 def sum_digits(y):
     """Return the sum of the digits of non-negative integer y."""
