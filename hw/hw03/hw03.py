@@ -57,7 +57,7 @@ def digit_distance(n):
     []
     """
     "*** YOUR CODE HERE ***"
-    if n % 10 == 0:
+    if n // 10 == 0:
         return 0
 
     all_but_last, second_last, last = n // 10, n // 10 % 10, n % 10
