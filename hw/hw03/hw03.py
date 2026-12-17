@@ -129,6 +129,16 @@ def count_coins(total):
     []
     """
     "*** YOUR CODE HERE ***"
+    count = 0
+    k = 1
+    def f(i):
+        if i == 0:
+            count += 1
+        return total // i + f(next_smaller_coin(total % i))
+
+    return f(25)
+
+#    This is all max choice
 
 
 def max_subseq(n, t):
