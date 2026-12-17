@@ -88,7 +88,15 @@ def interleaved_sum(n, f_odd, f_even):
     []
     """
     "*** YOUR CODE HERE ***"
+    def f(i):
+        if i > n:
+            return 0
+        elif i + 1 > n:
+            return f_odd(i)
+        else:
+            return f_odd(i) + f_even(i+1) + f(i+2)
 
+    return f(1)
 
 def next_smaller_coin(coin):
     """Returns the next smaller coin in order."""
