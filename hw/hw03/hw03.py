@@ -129,14 +129,17 @@ def count_coins(total):
     []
     """
     "*** YOUR CODE HERE ***"
-    count = 0
-    k = 1
-    def f(i):
-        if i == 0:
-            count += 1
-        return total // i + f(next_smaller_coin(total % i))
+    def seek(i):
+        if i == 1:
+            return 1
+        return total // i + seek(next_smaller_coin(i))
 
-    return f(25)
+    def each(i):
+        if i == 0:
+            return
+        else:
+            return seek(i-1)
+    return seek(25)
 
 #    This is all max choice
 
