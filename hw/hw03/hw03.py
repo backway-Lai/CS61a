@@ -129,19 +129,15 @@ def count_coins(total):
     []
     """
     "*** YOUR CODE HERE ***"
-    def seek(i):
-        if i == 1:
+    def helper(total, coin):
+        if total == 0:
             return 1
-        return total // i + seek(next_smaller_coin(i))
+        elif coin == None or total < 0:
+            return 0
+        return helper(total, next_smaller_coin(coin)) + helper(total-coin, coin)
 
-    def each(i):
-        if i == 0:
-            return
-        else:
-            return seek(i-1)
-    return seek(25)
+    return helper(total, 25)
 
-#    This is all max choice
 
 
 def max_subseq(n, t):
