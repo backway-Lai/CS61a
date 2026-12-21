@@ -167,6 +167,8 @@ def max_subseq(n, t):
     []
     """
     "*** YOUR CODE HERE ***"
+    all_but_last, last = n // 10, n % 10
+    return max(max_subseq(all_but_last, t-1), max_subseq(all_but_last, t))
 
 
 def print_move(origin, destination):
